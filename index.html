@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チェーン美食探訪</title>
+<meta name="description" content="日本の飲食チェーンを、都道府県、ジャンル、予算、場面から探せるサイト。ご当地チェーンの特徴と看板メニュー、開催中のキャンペーンと福袋もまとめて見られます。">
+<meta name="theme-color" content="#ffcf1a">
+<meta property="og:title" content="チェーン美食探訪">
+<meta property="og:description" content="日本の飲食チェーンを、都道府県、ジャンル、予算、場面から探せるサイト。ご当地チェーンの特徴と看板メニュー、開催中のキャンペーンと福袋もまとめて見られます。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 43.500C14 34.500 4.500 27 4.500 17.500a17.500 17.500 0 0 1 35 0C39.500 27 30 34.500 22 43.500z' fill='%23c91f1a'/%3E%3Cpath d='M22 6.500c2 0 3 1.100 4 2.800l6.500 11.500c1.600 3 .2 5.200-2.900 5.200H14.400c-3.100 0-4.500-2.200-2.900-5.200L18 9.300c1-1.700 2-2.800 4-2.800z' fill='%23fff'/%3E%3Cpath d='M17.500 18h9v8h-9z' fill='%23191512'/%3E%3C/svg%3E">
+<meta name="claude:search" content="チェーン美食探訪。日本の飲食チェーンを調べるサイト。食券機のような画面で、都道府県、ジャンル、予算、場面から店を絞り込み、ご当地チェーンも特徴と看板メニューで確かめられる。開催中のキャンペーンと福袋を終了日の近い順に見られる。店どうしの比較、メニューの価格と栄養の比較、おまかせ発券のルーレット、食事の記録、行った店のスタンプ帳がある。外食チェーン図鑑。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* 食券機を下敷きにした画面。黄の機体、黒いLED表示、色紙を挟んだボタン、切り口のある券。 */
+:root{color-scheme:light dark;
+--y:light-dark(#ffcf1a,#d9a900);--yk:#1c1a12;--bg:light-dark(#eef0f3,#15171b);--card:light-dark(#ffffff,#22252b);--ink:light-dark(#1b1d22,#f1f2f4);--sub:light-dark(#545a66,#adb4c0);--line:light-dark(#d3d7de,#3a3f49);--red:light-dark(#c91f1a,#ff8a7d);--btn:#c91f1a;--led:#ffa94d;--ledbg:#1d1310;
+--a:light-dark(#ffe0da,#4a2320);--af:light-dark(#b3231a,#ffb3a8);--b:light-dark(#dbe9ff,#1d3352);--bf:light-dark(#1b56ad,#a9cdff);--c:light-dark(#ffe7c7,#4a3214);--cf:light-dark(#9a4d00,#ffcf8f);--d:light-dark(#d5f0e3,#173d30);--df:light-dark(#0a6b49,#98e3c4);--e:light-dark(#f8dcea,#472036);--ef:light-dark(#96195a,#ffb3d6);--f:light-dark(#e6e1f8,#302a52);--ff:light-dark(#523ba3,#cabfff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}h1,h2,.dela{font-family:"Dela Gothic One","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-weight:900;font-synthesis:none;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--bf);outline-offset:2px}a{color:var(--bf)}
+.w{max-width:1200px;margin:auto;padding-inline:16px}[hidden]{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--y);color:var(--yk);padding:14px 0 0}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:44px;height:44px;flex:none}.brand h1{font-size:clamp(24px,7.4vw,30px);white-space:nowrap;line-height:1}.brand small{display:block;font:700 13px/1.4 "Zen Kaku Gothic New",sans-serif;margin-top:4px}
+.led{background:var(--ledbg);color:var(--led);font:400 17px/1.5 "DotGothic16","Noto Sans CJK JP",monospace;border-radius:6px;padding:9px 14px;margin-top:12px;box-shadow:inset 0 0 0 3px #3a2a22;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tabs{position:fixed;inset:auto 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:13px;font-weight:700;color:var(--sub);text-decoration:none;line-height:1.2}.tabs svg{width:24px;height:24px}
+.tabs a[aria-current]{color:var(--ink);box-shadow:inset 0 4px var(--y)}
+@media(min-width:900px){footer{padding-bottom:32px!important}.top .w{display:grid;grid-template-columns:auto 1fr;gap:0 28px;align-items:center}.led{margin-top:0}.tabs{position:static;border:0;background:none;padding:0;display:flex;gap:4px;margin-top:12px;grid-column:1/-1}.tabs a{display:flex;gap:8px;padding:12px 20px;font-size:16px;color:var(--yk);border-radius:8px 8px 0 0}.tabs a[aria-current]{background:var(--bg);color:var(--ink);box-shadow:none}}
+</style>
+<header class="top"><div class="w">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 43C14 34 5.500 27 5.500 17.500a16.500 16.500 0 0 1 33 0C38.500 27 30 34 22 43z" fill="#c91f1a" stroke="#1c1a12" stroke-width="2" stroke-linejoin="round"/><path d="M22 7.500c1.800 0 2.800 1 3.700 2.600l6 10.900c1.500 2.800.2 4.800-2.700 4.800H15c-2.900 0-4.200-2-2.700-4.800l6-10.900c.9-1.600 1.900-2.600 3.700-2.600z" fill="#fff"/><path d="M17.500 18.500h9v7.300h-9z" fill="#1c1a12"/></svg>
+    <h1>チェーン美食探訪<small>全国の飲食チェーン図鑑</small></h1>
+  </div>
+  <div class="led" role="status" id="led"><span id="led1">読み込んでいます</span><span id="led2"></span></div>
+  <nav class="tabs" aria-label="画面の切り替え">
+    <a href="#search" data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>店を探す</a>
+    <a href="#now" data-v="now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l8 5V5L8 10zM19.500 9.500a4 4 0 0 1 0 5"/></svg>開催中</a>
+    <a href="#menu" data-v="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>栄養比較</a>
+    <a href="#omakase" data-v="omakase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 3"/></svg>おまかせ</a>
+    <a href="#log" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>記録</a>
+  </nav>
+</div></header>
+
+<main>
+<style>
+.face{background:var(--y);color:var(--yk);padding:12px 0 16px}
+@media(min-width:900px){.face{background:none;color:var(--ink);padding-top:22px}}
+.sbox{position:relative}.sbox input{width:100%;height:50px;border:2px solid var(--yk);border-radius:8px;background:var(--card);color:var(--ink);padding:0 14px 0 44px;font-size:16px}.sbox svg{position:absolute;left:13px;top:14px;width:22px;height:22px;color:var(--sub)}
+.gen{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:92px;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 8px;scrollbar-width:thin}
+.gen button{background:var(--g);color:var(--gf);border-radius:6px;padding:7px 4px 6px;font-size:13px;font-weight:700;line-height:1.25;display:grid;justify-items:center;align-content:start;gap:3px;min-height:72px;box-shadow:0 2px 0 rgb(0 0 0/.28)}
+.gen button svg{width:32px;height:32px}.gen button[aria-pressed=true]{background:var(--yk);color:#fff;box-shadow:none;transform:translateY(2px)}
+:root[data-theme=dark] .gen button[aria-pressed=true]{outline:2px solid #fff}
+.sel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+select{height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 8px;width:100%;font-size:16px;font-weight:700}
+.sel label span,.fl span{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}@media(max-width:699px){#tags{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:0 16px 6px}#tags .chip{flex:none}}@media(min-width:900px){.gen{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));margin-inline:0;padding-inline:0;overflow:visible}}.chip{min-height:44px;padding:0 14px;border-radius:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;font-size:15px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 12px}.bar h2{font-size:22px}#stale{margin-top:10px}.link{min-height:44px;padding:0 4px;color:var(--bf);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.tile{position:relative;text-align:left;background:var(--g);border-radius:6px;padding:10px 11px 10px;display:flex;flex-direction:column;gap:3px;box-shadow:0 3px 0 light-dark(rgb(0 0 0/.2),rgb(0 0 0/.55));min-height:128px;overflow-wrap:anywhere;content-visibility:auto;contain-intrinsic-size:auto 140px}
+.tile:active{transform:translateY(3px);box-shadow:none}.tile b{font-weight:900;font-size:16px;line-height:1.35;padding-right:30px}.tile svg.i{position:absolute;right:8px;top:8px;width:28px;height:28px;color:var(--gf)}.tile .m{font-size:13px;line-height:1.45;color:var(--gf);font-weight:700}
+.tile .p{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:14px;font-weight:700}.tile .st{font-size:13px;color:var(--red);font-weight:900}.gh{grid-column:1/-1;margin-top:14px}.gh:first-child{margin-top:0}.gh h3{font-size:19px;font-weight:900;line-height:1.4}.gh p{font-size:14px;color:var(--sub)}
+.more{display:block;margin:20px auto;min-height:52px;padding:0 26px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+.empty{background:var(--card);border-radius:8px;padding:22px 18px}
+</style>
+<section id="v-search">
+  <div class="face"><div class="w">
+    <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="店名、料理、発祥の県で探す" aria-label="店名、料理、発祥の県で探す" autocomplete="off"></div>
+    <div class="gen" id="gen" role="group" aria-label="ジャンル"></div>
+    <div class="sel">
+      <label><span>都道府県</span><select id="area"></select></label>
+      <label><span>予算（1人）</span><select id="bud"></select></label>
+      <label><span>並び順</span><select id="sort"><option value="s">店舗数順</option><option value="y">安い順</option><option value="k">五十音順</option></select></label>
+    </div>
+  </div></div>
+  <div class="w">
+    <div class="chips" id="tags" role="group" aria-label="場面と特徴"></div>
+    <div class="bar"><h2 id="cnt"></h2><button class="link" id="clr" hidden>条件を外す</button></div>
+    <div class="tiles" id="tiles"></div>
+    <button class="more" id="more" hidden></button>
+  </div>
+</section>
+
+<style>
+.cl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.ca{background:var(--card);border-radius:8px;padding:0 14px 12px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.ca .due{margin:0 -14px 5px;padding:7px 14px;font-size:15px;font-weight:900;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);border-radius:8px 8px 0 0;display:flex;justify-content:space-between;gap:10px}.ca.hot .due{background:var(--btn);color:#fff;box-shadow:none}.ca.soon .due{background:var(--y);color:var(--yk);box-shadow:none}
+.ca h3{font-size:18px;font-weight:900;line-height:1.4}.ca p{font-size:15px}.ca .co{color:var(--sub);font-size:14px}
+.ca .wh{display:flex;flex-wrap:wrap;gap:6px}.ca .wh button{min-height:36px;padding:2px 12px;border-radius:5px;background:var(--g);color:var(--gf);font-weight:900;font-size:14px}.ca a{font-size:14px;margin-top:auto;padding-top:6px;min-height:36px}
+.sec{font-size:20px;font-weight:900;margin:22px 0 10px}
+</style>
+<section id="v-now" hidden><div class="w">
+  <div class="head"><h2>開催中のキャンペーン</h2><p id="nlead"></p></div>
+  <div class="chips" id="nf" role="group" aria-label="種類"></div>
+  <div id="nl"></div>
+</div></section>
+
+<style>
+.head{padding:22px 0 4px}.head h2{font-size:28px}.head p{margin-top:8px;max-width:44em}
+.fl .mq{grid-column:1/-1}.fl input{width:100%;min-height:48px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}.mnote{font-size:14px;color:var(--sub);margin-bottom:10px}.mnote:empty{display:none}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}@media(min-width:700px){.fl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ml{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.mi{background:var(--card);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px}.mi h3{font-size:17px;font-weight:900;line-height:1.4}.mi .ch{font-size:14px;color:var(--sub);font-weight:700}
+.mi .n{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.mi .n b{font-size:25px;line-height:1.1;color:var(--red);font-weight:900}.mi .n span{font-weight:700}
+.pfc{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:2px}.pfc i{display:block;background:var(--k)}
+.pl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:14px;font-weight:700}.pl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--k);margin-right:5px}
+.kp{--k:light-dark(#0a7a54,#5fd0a3)}.kf{--k:light-dark(#e08a00,#ffbe55)}.kc{--k:light-dark(#3c6fd1,#86b2ff)}
+.mi .nt{font-size:14px;color:var(--sub);line-height:1.5}.act{margin-top:auto;display:flex;gap:8px}.sm{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);font-weight:700;background:var(--card);color:var(--ink);font-size:15px}.sm.on,.sm.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section id="v-menu" hidden><div class="w">
+  <div class="head"><h2>値段と栄養で選ぶ</h2><p id="mlead"></p></div>
+  <div class="fl">
+    <label class="mq"><span>品名で探す</span><input id="mq" type="search" placeholder="例 チーズ、から揚げ、うどん" autocomplete="off"></label>
+    <label><span>都道府県</span><select id="mp"></select></label>
+    <label><span>チェーン</span><select id="mc"></select></label>
+    <label><span>種類</span><select id="mt"></select></label>
+    <label><span>値段</span><select id="my"><option value="">指定なし</option><option value="400">400円まで</option><option value="500">500円まで</option><option value="700">700円まで</option><option value="1000">1,000円まで</option></select></label>
+    <label><span>カロリー</span><select id="mk"><option value="">指定なし</option><option value="300">300kcalまで</option><option value="500">500kcalまで</option><option value="700">700kcalまで</option><option value="900">900kcalまで</option></select></label>
+    <label><span>並び順</span><select id="ms"><option value="pc">たんぱく質が割安</option><option value="p">たんぱく質が多い</option><option value="y">安い</option><option value="k">カロリーが低い</option><option value="kc">カロリーが割安</option><option value="f">脂質が少ない</option><option value="b">炭水化物が少ない</option><option value="s">塩分が少ない</option></select></label>
+  </div>
+  <div class="bar"><h2 id="mcnt"></h2></div>
+  <p class="mnote" id="mnote"></p>
+  <div class="ml" id="ml"></div>
+  <button class="more" id="mmore" hidden></button>
+</div></section>
+
+<style>
+.mach{background:var(--y);color:var(--yk);border-radius:14px;max-width:460px;margin:18px auto 0;padding:18px 18px 0;position:relative}
+.mach .led{margin:0;min-height:72px;align-items:center;justify-content:center;text-align:center;font-size:20px}
+.go{display:block;width:172px;height:172px;border-radius:50%;margin:22px auto;background:var(--btn);color:#fff;font-synthesis:none;font:900 23px/1.35 "Dela Gothic One","Noto Sans CJK JP",sans-serif;box-shadow:0 9px 0 #7d0f0c,0 0 0 9px #fff}
+.go:active,.go.dn{transform:translateY(7px);box-shadow:0 2px 0 #7d0f0c,0 0 0 9px #fff}
+.slot{height:22px;background:#17140c;border-radius:11px;margin:0 6px;position:relative;z-index:1}
+.out{overflow:hidden;margin:-11px 22px 0;padding-bottom:20px;min-height:150px}
+.tk{background:#fffdf4;color:#1c1a12;padding:26px 18px 18px;--m:radial-gradient(circle at 8px 100%,#0000 6px,#000 6.5px) 0 0/16px 100%;-webkit-mask:var(--m);mask:var(--m);text-align:center;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.tk.in{transform:translateY(-102%);transition:none}.tk h3{font-size:25px;line-height:1.35}.tk p{font-size:15px;margin-top:6px;text-align:left}.tk .sm{background:#1c1a12;color:#fff;border:0;margin-top:12px}
+.cond{max-width:460px;margin:14px auto 0;font-size:15px}
+</style>
+<section id="v-omakase" hidden><div class="w">
+  <div class="head" style="max-width:460px;margin:auto"><h2>店が決まらない日に</h2><p>赤いボタンを押すと、いまの条件に合う店から1枚を発券します。</p></div>
+  <div class="mach">
+    <div class="led" aria-live="polite" id="rled">ボタンを押してください</div>
+    <button class="go" id="go">おまかせ<br>発券</button>
+    <div class="slot"></div>
+    <div class="out"><div class="tk in dela-t" id="tk"></div></div>
+  </div>
+  <p class="cond" id="rcond"></p>
+</div></section>
+
+<style>
+.two{display:grid;gap:14px;margin-top:16px}@media(min-width:900px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+.box{background:var(--card);border-radius:10px;padding:18px 16px}.box>h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.day{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.day b{font-size:18px}
+.goal{display:grid;grid-template-columns:5.6em 1fr auto;gap:10px;align-items:center;font-size:15px;font-weight:700;padding:5px 0}.goal div{height:14px;background:var(--bg);border-radius:3px;overflow:hidden}.goal div i{display:block;height:100%;background:var(--k);max-width:100%}
+.li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:15px}.li>div{flex:1}.li b{display:block;line-height:1.4}.li small{font-size:13px;color:var(--sub)}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.form label{font-size:13px;font-weight:700}.form .wd{grid-column:1/-1}.form input,.ta{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}.ta{height:96px;padding:8px 10px}
+details>summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;list-style:none}details>summary::-webkit-details-marker{display:none}
+.sg summary .bx{flex:1;height:10px;background:var(--bg);border-radius:3px;overflow:hidden}.sg summary .bx i{display:block;height:100%;background:var(--gf)}.sg summary em{font-style:normal;width:9.6em;line-height:1.3;font-size:15px}.sg summary span{font-size:14px;width:4.4em;text-align:right}
+.sg{border-top:1px solid var(--line)}.sg .chips{margin:4px 0 14px}.sg .chip{font-size:14px;padding:4px 12px;text-align:left}.sg .chip[aria-pressed=true]{background:var(--g);color:var(--gf);border-color:var(--gf)}
+.big{font-size:44px;line-height:1.1}
+</style>
+<section id="v-log" hidden><div class="w">
+  <div class="head"><h2>食べた記録と行った店</h2><p>記録はこの端末のブラウザにだけ残ります。機種を替える前に、下の控えをコピーしておいてください。</p></div>
+  <div class="two">
+    <div class="box">
+      <div class="day"><button class="sm" id="dprev" aria-label="前の日">前の日</button><b id="dlab"></b><button class="sm" id="dnext" aria-label="次の日">次の日</button></div>
+      <div id="goals"></div><p id="spend" style="font-weight:700;margin-top:6px"></p>
+      <div id="items" style="margin-top:10px"></div>
+      <details><summary class="link">目標を変える</summary><div class="form" id="gform"></div></details>
+      <details><summary class="link">一覧にない食事を入れる</summary><form class="form" id="add">
+        <label class="wd">料理名<input id="a-n" required maxlength="40"></label>
+        <label>値段（円）<input id="a-y" inputmode="numeric" type="number" min="0"></label>
+        <label>kcal<input id="a-k" inputmode="numeric" type="number" min="0"></label>
+        <label>たんぱく質 g<input id="a-p" inputmode="decimal" type="number" min="0" step="0.1"></label>
+        <label>脂質 g<input id="a-f" inputmode="decimal" type="number" min="0" step="0.1"></label>
+        <label>炭水化物 g<input id="a-b" inputmode="decimal" type="number" min="0" step="0.1"></label>
+        <button class="sm main" style="align-self:end">記録する</button></form></details>
+    </div>
+    <div class="box"><h3>行った店のスタンプ帳</h3><p><span class="dela big" id="vn"></span> <b id="vt"></b></p><div class="chips" style="margin:10px 0" role="group" aria-label="スタンプ帳の分け方"><button class="chip" data-sg="g">ジャンル別</button><button class="chip" data-sg="p">ご当地を県別</button></div><p style="font-size:15px;margin:6px 0 10px">見出しを開いて、行ったことのある店を押してください。</p><div id="stamps"></div></div>
+    <div class="box"><h3>お気に入り</h3><div id="favs"></div></div>
+    <div class="box"><h3>控え</h3><p style="font-size:15px">お気に入り、行った店、食事の記録をまとめて文字で保存できます。</p><div class="act" style="margin:10px 0"><button class="sm main" id="bk">控えをコピー</button></div><label style="font-size:15px;font-weight:700">控えを貼り付ける<textarea class="ta" id="bt"></textarea></label><button class="sm" id="br" style="margin-top:8px">この控えで戻す</button></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{margin-top:36px;background:light-dark(#dfe2e7,#1d2025);padding:24px 0 calc(104px + env(safe-area-inset-bottom));font-size:14px;line-height:1.7}footer h2{font-size:17px;margin-bottom:6px}footer p+p{margin-top:8px}footer p{max-width:62em}
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none;width:100%;margin:auto 0 0}dialog::backdrop{background:rgb(0 0 0/.6)}
+.sheet{background:var(--card);max-height:88dvh;overflow:auto;border-radius:14px 14px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+@media(min-width:700px){dialog{margin:auto;width:min(640px,94vw)}dialog.wide{width:min(900px,94vw)}.sheet{border-radius:14px}}
+.th{background:var(--g);padding:16px 60px 22px 16px;position:sticky;top:0;z-index:1;--m:radial-gradient(circle at 8px 100%,#0000 5.5px,#000 6px) 0 0/16px 100%;-webkit-mask:var(--m);mask:var(--m)}.th p{color:var(--gf);font-weight:700;font-size:15px}.th h2{font-size:25px;margin-top:2px}
+.x{position:absolute;right:8px;top:10px;width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center}.x svg{width:22px}
+.tb{padding:12px 16px 0}.tb>p{font-size:17px}.fx{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px}.fx div{background:var(--card);padding:9px 12px}.fx div.fw,.fx div:first-child:nth-last-child(2),.fx div:nth-child(3):nth-last-child(2){grid-column:1/-1}.fx dt{font-size:13px;color:var(--sub);font-weight:700}.fx dd{font-weight:900;font-size:17px;line-height:1.45}.fx dd small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+.tb h3{font-size:16px;font-weight:900;margin:18px 0 8px}.lst li{display:inline-block;background:var(--g);color:var(--ink);font-weight:700;padding:5px 11px;border-radius:4px;margin:0 6px 6px 0;font-size:15px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}.g2 .sm{min-height:50px;display:grid;place-items:center;text-align:center;text-decoration:none;padding:4px 8px;line-height:1.3}
+.cmp{position:fixed;inset:auto 0 calc(66px + env(safe-area-inset-bottom));z-index:15;padding:0 12px;pointer-events:none}.cmp div{pointer-events:auto;max-width:640px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}.cmp span{flex:1;line-height:1.35}.cmp button{min-height:44px;padding:0 14px;border-radius:7px;font-weight:700}.cmp .o{background:var(--y);color:var(--yk)}@media(min-width:900px){.cmp{bottom:18px}}
+.scroll{overflow-x:auto}.ct{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}.ct th,.ct td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.ct tbody th{width:4.8em;font-size:13px;color:var(--sub)}.ct thead th{background:var(--bg);font-size:15px}
+#toast{position:fixed;left:50%;bottom:150px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:8px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50;width:max-content;max-width:88vw}#toast.on{opacity:1}
+</style>
+<footer><div class="w">
+  <h2>データについて</h2>
+  <p>店舗数は<a href="https://www.nipponsoft.co.jp/blog/analysis/" target="_blank" rel="noopener">日本ソフト販売の店舗数ランキング</a>の2026年1月から7月の調査によります。調査の月は店ごとに表示しています。とんでんの店舗数は<a href="https://gendai.media/articles/-/168623" target="_blank" rel="noopener">現代ビジネスの記事</a>にある2026年6月の値です。出典のない店には店舗数を載せていません。</p>
+  <p>メニューの価格と栄養は2026年12月23日にまとめた税込価格と値です。マクドナルド、ミスタードーナツ、CoCo壱番屋、ほっともっと、やよい軒、日高屋、オリーブの丘は各社の公式の一覧から取りました。サイゼリヤは、価格を公式のメニューから、カロリーを公式の一覧をまとめた<a href="https://ichioshi.allabout.co.jp/articles/common/499909" target="_blank" rel="noopener">イチオシの記事</a>から取りました。店や時期によって変わるため、注文の前に店頭か各社の公式サイトで確かめてください。</p>
+  <p>店のある都道府県は、地図データ（<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>）と、各社や商業施設の店舗一覧で店を確かめられた県です。</p>
+  <p>ご当地チェーンは、<a href="https://jafmate.jp/drive/sp_20220316_01.html" target="_blank" rel="noopener">JAF Mateの各地方の特集</a>や<a href="https://yamaguchi-tourism.jp/feature/localstore" target="_blank" rel="noopener">山口県観光サイト</a>などを参考に選びました。キャンペーンの出典は1件ごとに付けています。</p>
+  <p>特徴、予算、都道府県、発祥、場面は、このサイトでまとめた目安です。閉店や営業時間の変更が反映されていないことがあります。食物アレルギーのある方は、必ず各社の公式の一覧で確かめてください。</p>
+  <p>個人が作る非公式のサイトで、掲載している各社とは関係がありません。</p>
+</div></footer>
+<div class="cmp" id="cmp" hidden><div><span id="cmpt"></span><button id="cmpx">外す</button><button class="o" id="cmpo">比べる</button></div></div>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
